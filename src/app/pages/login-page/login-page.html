@@ -1,0 +1,14 @@
+<div class="container min-vh-100 d-flex justify-content-center align-items-center">
+
+    <form class="login-form w-100" style="max-width: 400px;" (ngSubmit)="login()">
+        <div class="d-flex justify-content-center align-items-center">
+            <p class="h1 form-title mb-4">StayAdmin</p>
+        </div>
+
+        <input type="text" name="username" [(ngModel)]="username" class="form-control mb-3 fw-light"
+            placeholder="Felhasználónév" required />
+        <input type="password" name="password" [(ngModel)]="password" class="form-control mb-3 fw-light"
+            placeholder="Jelszó" required />
+        <button type="submit" class="btn btn-primary w-100">Belépés</button>
+    </form>
+</div>
