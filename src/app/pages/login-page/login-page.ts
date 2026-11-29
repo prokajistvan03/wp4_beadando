@@ -25,7 +25,7 @@ export class LoginPage {
     this.userService.loginUser(credentials).subscribe({
       next: (res) => {
         localStorage.setItem('token', res.token);
-        this.router.navigateByUrl('');
+        this.router.navigateByUrl('/dashboard');
       },
       error: (err) => {
         console.log("Sikertelen bejelentkezés");
