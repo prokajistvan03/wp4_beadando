@@ -3,9 +3,10 @@ import { Router } from '@angular/router';
 import { Navbar } from '../../components/navbar/navbar';
 import { PropertiesComponent } from '../../components/properties/properties.component'
 import { FormsModule } from '@angular/forms';
+import { Sidebar } from '../../components/sidebar/sidebar';
 
 @Component({
-  imports: [Navbar, FormsModule, PropertiesComponent],
+  imports: [Navbar, FormsModule, PropertiesComponent, Sidebar],
   selector: 'app-dashboard-page',
   styleUrl: './dashboard-page.scss',
   templateUrl: './dashboard-page.html',
@@ -13,10 +14,15 @@ import { FormsModule } from '@angular/forms';
 export class DashboardPage {
   private readonly router = inject(Router);
 
+  protected activeMenu: string | null = null;
 
   public ngOnInit(): void {
     if (localStorage.getItem('token') === null) {
       this.router.navigateByUrl('/login');
     }
+  }
+
+  public handleMenuSelect(menu: string): void {
+    this.activeMenu = menu;
   }
 }

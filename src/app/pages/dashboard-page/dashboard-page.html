@@ -1,2 +1,11 @@
 <app-navbar></app-navbar>
-<app-properties></app-properties>
+<div class="d-flex min-vh-100">
+    <app-sidebar (menuSelect)="handleMenuSelect($event)"></app-sidebar>
+    <div class="container flex-grow-1 py-3">
+        @if (activeMenu === 'properties') {
+        <app-properties></app-properties>
+        } @else {
+        <p class="text-muted">Válassz egy menüpontot a bal oldali sávból.</p>
+        }
+    </div>
+</div>
