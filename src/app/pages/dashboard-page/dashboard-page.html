@@ -4,6 +4,8 @@
     <div class="container flex-grow-1 py-3">
         @if (activeMenu === 'properties') {
         <app-properties></app-properties>
+        } @else if (activeMenu === 'bookings') {
+        <app-bookings></app-bookings>
         } @else {
         <p class="text-muted">Válassz egy menüpontot a bal oldali sávból.</p>
         }

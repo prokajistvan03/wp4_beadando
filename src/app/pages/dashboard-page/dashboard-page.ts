@@ -4,9 +4,10 @@ import { Navbar } from '../../components/navbar/navbar';
 import { PropertiesComponent } from '../../components/properties/properties.component'
 import { FormsModule } from '@angular/forms';
 import { Sidebar } from '../../components/sidebar/sidebar';
+import { BookingsComponent } from '../../components/bookings/bookings.component';
 
 @Component({
-  imports: [Navbar, FormsModule, PropertiesComponent, Sidebar],
+  imports: [Navbar, FormsModule, PropertiesComponent, Sidebar, BookingsComponent],
   selector: 'app-dashboard-page',
   styleUrl: './dashboard-page.scss',
   templateUrl: './dashboard-page.html',

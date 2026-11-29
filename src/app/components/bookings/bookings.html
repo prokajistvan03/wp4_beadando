@@ -1,0 +1,111 @@
+<div class="container">
+    <h1>Foglalások</h1>
+
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Összes foglalás</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ allCount }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Függőben</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ pendingCount }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Visszaigazolt</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ confirmedCount }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Lemondva</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ cancelledCount }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="btn-group mb-3" role="group" aria-label="Foglalás státusz szűrő">
+        <button type="button" class="btn btn-sm" [class.btn-secondary]="selectedStatus==='ALL'"
+            [class.btn-outline-secondary]="selectedStatus !== 'ALL'" (click)="setStatusFilter('ALL')">Összes</button>
+        <button type="button" class="btn btn-sm" [class.btn-secondary]="selectedStatus === 'Pending'"
+            [class.btn-outline-secondary]="selectedStatus !== 'Pending'"
+            (click)="setStatusFilter('Pending')">Függőben</button>
+        <button type="button" class="btn btn-sm" [class.btn-secondary]="selectedStatus === 'Confirmed'"
+            [class.btn-outline-secondary]="selectedStatus !== 'Confirmed'"
+            (click)="setStatusFilter('Confirmed')">Visszaigazolt</button>
+        <button type="button" class="btn btn-sm" [class.btn-secondary]="selectedStatus === 'Cancelled'"
+            [class.btn-outline-secondary]="selectedStatus !== 'Cancelled'"
+            (click)="setStatusFilter('Cancelled')">Lemondva</button>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr class="table-light">
+                <th>Vendég</th>
+                <th>Szálláshely</th>
+                <th>Érkezés</th>
+                <th>Távozás</th>
+                <th>Státusz</th>
+                <th>Műveletek</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if(bookings){
+            @for(booking of filteredBookings; track booking.id){
+            <tr>
+                <td>{{ booking.guestName }}</td>
+                <td>{{ getPropertyName(booking.propertyId) }}</td>
+                <td>{{ booking.start }}</td>
+                <td>{{ booking.end }}</td>
+                <td>{{ booking.status }}</td>
+                <td>
+                    <div class="d-inline-flex gap-2">
+                        @if(booking.status === 'Pending'){
+                        <button class="btn btn-success" (click)="confirmBooking(booking.id)">Visszaigazolás</button>
+                        } @else {
+                        <button class="btn" disabled>Visszaigazolás</button>
+                        }
+                        @if(booking.status === 'Pending' || booking.status === 'Confirmed'){
+                        <button class="btn btn-danger" (click)="cancelBooking(booking.id)">Lemondás</button>
+                        } @else {
+                        <button class="btn" disabled>Lemondás</button>
+                        }
+                    </div>
+                </td>
+            </tr>
+            }
+            }
+        </tbody>
+    </table>
+</div>
