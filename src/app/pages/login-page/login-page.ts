@@ -15,6 +15,7 @@ export class LoginPage {
   private readonly router = inject(Router);
   protected username = '';
   protected password = '';
+  public errorMessage: string | null = null;
 
   public login(): void {
     const credentials: LoginRequest = {
@@ -27,10 +28,13 @@ export class LoginPage {
         localStorage.setItem('token', res.token);
         this.router.navigateByUrl('/dashboard');
       },
-      error: (err) => {
-        console.log("Sikertelen bejelentkezés");
+      error: () => {
+        this.errorMessage = 'Sikertelen bejelentkezés';
       }
     });
+  }
 
+  public clearError() {
+    this.errorMessage = null;
   }
 }

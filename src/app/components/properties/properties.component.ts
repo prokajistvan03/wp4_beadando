@@ -26,6 +26,8 @@ export class PropertiesComponent {
 
   public properties: Properties[] = [];
 
+  public errorMessage: string | null = null;
+
   public ngOnInit(): void {
     this.propertiesService.getAllProperties().subscribe((props) => {
       this.properties = props;
@@ -68,14 +70,14 @@ export class PropertiesComponent {
             this.properties = props;
             this.cdr.markForCheck();
           },
-          error: (err) => {
-            console.error('Hiba a lista frissítésekor:', err);
+          error: () => {
+            this.errorMessage = 'Hiba a lista frissítésekor.';
             this.cdr.markForCheck();
           }
         });
       },
-      error: (err) => {
-        console.error('Hiba mentés során:', err);
+      error: () => {
+        this.errorMessage = 'Hiba mentés során.';
         this.cdr.markForCheck();
       }
     });
@@ -88,8 +90,8 @@ export class PropertiesComponent {
         this.isLoadingProperty = false;
         this.cdr.markForCheck();
       },
-      error: (err) => {
-        console.log('Nincs ilyen property', err);
+      error: () => {
+        this.errorMessage = 'Nincs ilyen property.';
         this.isLoadingProperty = false;
         this.cdr.markForCheck();
       }
@@ -130,6 +132,9 @@ export class PropertiesComponent {
         Superior: 0,
         Family: 0,
       },
-    }
+    };
+  }
+  public clearError() {
+    this.errorMessage = null;
   }
 }

@@ -3,6 +3,7 @@ import { BookingsService } from '../../services/bookings-service';
 import { Bookings } from '../../models/bookings.model';
 import { Properties } from '../../models/properties.model';
 import { PropertiesService } from '../../services/properties-service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export type StatusFilter = 'ALL' | 'Pending' | 'Confirmed' | 'Cancelled';
 
@@ -20,6 +21,7 @@ export class BookingsComponent implements OnInit {
   public bookings: Bookings[] = [];
   public properties: Properties[] = [];
   public selectedStatus: StatusFilter = 'ALL';
+  public errorMessage: string | null = null;
 
   public pendingCount = 0;
   public confirmedCount = 0;
@@ -27,13 +29,15 @@ export class BookingsComponent implements OnInit {
   public allCount = 0;
 
   public ngOnInit(): void {
+    this.errorMessage = null;
+
     this.propertiesService.getAllProperties().subscribe({
       next: (props) => {
         this.properties = props;
         this.cdr.markForCheck();
       },
-      error: (err) => {
-        console.error('Hiba a szálláshelyek betöltésekor:', err);
+      error: () => {
+        this.errorMessage = 'Hiba történt a művelet során.';
         this.cdr.markForCheck();
       },
     });
@@ -48,8 +52,8 @@ export class BookingsComponent implements OnInit {
         this.updateStatusCounts();
         this.cdr.markForCheck();
       },
-      error: (err) => {
-        console.error('Hiba a foglalások betöltésekor:', err);
+      error: () => {
+        this.errorMessage = 'Hiba a foglalások betöltésekor.';
         this.cdr.markForCheck();
       },
     });
@@ -99,14 +103,14 @@ export class BookingsComponent implements OnInit {
             this.updateStatusCounts();
             this.cdr.markForCheck();
           },
-          error: (err) => {
-            console.error('Hiba a lista frissítésekor:', err);
+          error: () => {
+            this.errorMessage = 'Hiba a lista frissítésekor.';
             this.cdr.markForCheck();
           }
         })
       },
-      error: (err) => {
-        console.error('Hiba a mentés során:', err);
+      error: () => {
+        this.errorMessage = 'Hiba a mentés során.';
         this.cdr.markForCheck();
       }
     });
@@ -121,16 +125,20 @@ export class BookingsComponent implements OnInit {
             this.updateStatusCounts();
             this.cdr.markForCheck();
           },
-          error: (err) => {
-            console.error('Hiba a lista frissítésekor:', err);
+          error: () => {
+            this.errorMessage = 'Hiba a lista frissítésekor.';
             this.cdr.markForCheck();
           }
         })
       },
-      error: (err) => {
-        console.error('Hiba a mentés során:', err);
+      error: () => {
+        this.errorMessage = 'Hiba a mentés során.';
         this.cdr.markForCheck();
       }
     });
+  }
+
+  public clearError() {
+    this.errorMessage = null;
   }
 }

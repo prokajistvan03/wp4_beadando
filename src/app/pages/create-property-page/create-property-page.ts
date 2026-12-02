@@ -14,15 +14,15 @@ export class CreatePropertyPage {
   public newProperty: Properties = this.createEmptyProperty();
   private readonly propertiesService = inject(PropertiesService);
   private readonly router = inject(Router);
+  public errorMessage: string | null = null;
 
   public saveProperty(prop: Properties): void {
     this.propertiesService.saveProperty(prop).subscribe({
       next: () => {
-        console.log("Sikeres");
         this.backToList();
       },
-      error: (err) => {
-        console.log(err);
+      error: () => {
+        this.errorMessage = 'Nem sikerült menteni a szállást.';
       }
     });
   }
@@ -45,6 +45,10 @@ export class CreatePropertyPage {
         Superior: 0,
         Family: 0,
       },
-    }
+    };
+  }
+
+  public clearError() {
+    this.errorMessage = null;
   }
 }

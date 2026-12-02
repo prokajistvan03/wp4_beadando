@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, inject, Component, OnInit } from '@angular/core';
 import { PropertiesService } from '../../services/properties-service';
-import { BookingsService } from '../../services/bookings-service';
 import { OverviewService } from '../../services/overview-service';
 import { Properties } from '../../models/properties.model';
 import { PropertyOverview } from '../../models/overviews.model';
@@ -15,13 +14,13 @@ import { DatePipe } from '@angular/common';
 })
 export class OverviewComponent implements OnInit {
   private readonly propertiesService = inject(PropertiesService);
-  private readonly bookingsService = inject(BookingsService);
   private readonly overviewService = inject(OverviewService);
   private readonly cdr = inject(ChangeDetectorRef);
 
   public properties: Properties[] = [];
   protected selectedProperty: Properties | null = null;
   public overview: PropertyOverview | null = null;
+  public errorMessage: string | null = null;
 
   public ngOnInit(): void {
     this.loadPropertiesNames();
@@ -37,12 +36,11 @@ export class OverviewComponent implements OnInit {
     this.overviewService.getPropertyOverview(property.id).subscribe({
       next: (data) => {
         this.overview = data;
-
         console.log(this.overview);
         this.cdr.markForCheck();
       },
-      error: (err) => {
-        console.error('Hiba az áttekintés lekérésekor:', err);
+      error: () => {
+        this.errorMessage = 'Hiba az áttekintés lekérésekor';
         this.overview = null;
         this.cdr.markForCheck();
       }
@@ -55,10 +53,14 @@ export class OverviewComponent implements OnInit {
         this.properties = props;
         this.cdr.markForCheck();
       },
-      error: (err) => {
-        console.log('Hiba a lekérés során: ', err);
+      error: () => {
+        this.errorMessage = 'Hiba a lekérés során.';
         this.cdr.markForCheck();
       }
     });
+  }
+
+  public clearError() {
+    this.errorMessage = null;
   }
 }
