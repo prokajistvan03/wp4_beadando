@@ -3,6 +3,7 @@ import { PropertiesService } from '../../services/properties-service';
 import { Properties } from '../../models/properties.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [FormsModule],
@@ -14,6 +15,8 @@ export class PropertiesComponent {
   private readonly propertiesService = inject(PropertiesService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly modalService = inject(NgbModal);
+
+  private readonly router = inject(Router);
 
   protected isLoadingProperty = false;
   protected searchTerm = '';
@@ -47,51 +50,13 @@ export class PropertiesComponent {
     this.selectedProperty = null;
   }
 
-  public saveProperty(prop: Properties): void {
-    this.propertiesService.saveProperty(prop).subscribe({
-      next: () => {
-        this.selectedProperty = null;
-        this.modalService.dismissAll();
-
-        this.propertiesService.getAllProperties().subscribe({
-          next: (props) => {
-            this.properties = props;
-            this.cdr.markForCheck();
-          },
-          error: (err) => {
-            console.error('Hiba a lista frissítésekor:', err);
-            this.cdr.markForCheck();
-          }
-        });
-      },
-      error: (err) => {
-        console.error('Hiba a mentés során:', err);
-        this.cdr.markForCheck();
-      }
-    });
+  public saveProperty(): void {
+    this.router.navigate(['/create-property']);
   }
 
-  public updateProperty(prop: Properties): void {
-    this.propertiesService.updateProperty(prop).subscribe({
-      next: () => {
-        this.selectedProperty = null;
-        this.modalService.dismissAll();
-
-        this.propertiesService.getAllProperties().subscribe({
-          next: (props) => {
-            this.properties = props;
-            this.cdr.markForCheck();
-          },
-          error: (err) => {
-            console.error('Hiba a lista frissítésekor:', err);
-            this.cdr.markForCheck();
-          }
-        });
-      },
-      error: (err) => {
-        console.error('Hiba a mentés során:', err);
-        this.cdr.markForCheck();
-      }
+  public editProperty(propertyId: string): void {
+    this.router.navigate(['/edit-property'], {
+      queryParams: { id: propertyId },
     });
   }
 

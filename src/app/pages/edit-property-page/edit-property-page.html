@@ -1,0 +1,129 @@
+<div class="container py-4" style="max-width: 860px;">
+    @if (isLoading()) {
+    <div class="card shadow-sm border-0">
+        <div class="card-body py-5 text-center text-muted">
+            Adatok betöltése...
+        </div>
+    </div>
+    } @else if (errorMessage(); as err) {
+    <div class="alert alert-danger shadow-sm" role="alert">
+        {{ err }}
+    </div>
+    <button type="button" class="btn btn-outline-secondary" (click)="backToList()">
+        Vissza a szálláshelyekhez
+    </button>
+    } @else if (property(); as prop) {
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center border-bottom">
+            <div>
+                <span class="badge bg-light text-dark border mb-1">{{ prop.category }}</span>
+                <h4 class="mb-0 fw-semibold">{{ prop.name }}</h4>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="backToList()">
+                Vissza
+            </button>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="border rounded bg-light p-2 text-center">
+                        @if (prop.imageUrl) {
+                        <img [src]="prop.imageUrl" [alt]="prop.name" class="img-fluid rounded w-100"
+                            style="height: 180px; object-fit: cover;" />
+                        } @else {
+                        <div class="d-flex align-items-center justify-content-center text-muted small rounded bg-white border"
+                            style="height: 180px;">
+                            Nincs megadott kép
+                        </div>
+                        }
+                        <div class="mt-2 text-start">
+                            <label for="editImageUrl" class="form-label small fw-semibold mb-1">Kép URL</label>
+                            <input id="editImageUrl" type="url" name="editImageUrl" class="form-control form-control-sm"
+                                placeholder="https://..." [(ngModel)]="prop.imageUrl" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <h6 class="text-uppercase text-muted small fw-bold mb-3">Alapadatok és elhelyezkedés</h6>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label for="editCategory" class="form-label small fw-semibold mb-1">Kategória</label>
+                            <select id="editCategory" name="editCategory" class="form-select form-select-sm"
+                                [(ngModel)]="prop.category">
+                                <option value="Hotel">Hotel</option>
+                                <option value="Pension">Pension</option>
+                                <option value="Apartment">Apartment</option>
+                                <option value="Guesthouse">Guesthouse</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="editLocation" class="form-label small fw-semibold mb-1">Város</label>
+                            <input id="editLocation" type="text" name="editLocation"
+                                class="form-control form-control-sm" [(ngModel)]="prop.location" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editAddress" class="form-label small fw-semibold mb-1">Cím</label>
+                        <input id="editAddress" type="text" name="editAddress" class="form-control form-control-sm"
+                            [(ngModel)]="prop.address" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="editDescription" class="form-label small fw-semibold mb-1">Leírás</label>
+                        <textarea id="editDescription" name="editDescription" rows="3"
+                            class="form-control form-control-sm" [(ngModel)]="prop.description"></textarea>
+                    </div>
+
+                    @if (prop.roomPrices) {
+                    <hr class="my-3" />
+                    <h6 class="text-uppercase text-muted small fw-bold mb-3">Szobaárak (éjszakánként)</h6>
+
+                    <div class="row g-2">
+                        <div class="col-sm-4">
+                            <label for="standard" class="form-label small fw-semibold mb-1">Standard</label>
+                            <div class="input-group input-group-sm">
+                                <input id="standard" type="number" name="priceSingle" class="form-control"
+                                    [(ngModel)]="prop.roomPrices.Standard" />
+                                <span class="input-group-text">Ft</span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="superior" class="form-label small fw-semibold mb-1">Superior</label>
+                            <div class="input-group input-group-sm">
+                                <input id="superior" type="number" name="priceSuperior" class="form-control"
+                                    [(ngModel)]="prop.roomPrices.Superior" />
+                                <span class="input-group-text">Ft</span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="family" class="form-label small fw-semibold mb-1">Family</label>
+                            <div class="input-group input-group-sm">
+                                <input id="family" type="number" name="priceFamily" class="form-control"
+                                    [(ngModel)]="prop.roomPrices.Family" />
+                                <span class="input-group-text">Ft</span>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer bg-light py-3 px-4 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" (click)="backToList()">
+                Bezárás
+            </button>
+            <button type="button" class="btn btn-success px-4" (click)="onSave()">
+                Mentés
+            </button>
+        </div>
+    </div>
+    }
+</div>
