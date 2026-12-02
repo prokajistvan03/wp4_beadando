@@ -6,7 +6,9 @@
         <app-properties></app-properties>
         } @else if (activeMenu === 'bookings') {
         <app-bookings></app-bookings>
-        } @else {
+        } @else if (activeMenu === 'overview') {
+        <app-overview></app-overview>
+        }@else {
         <p class="text-muted">Válassz egy menüpontot a bal oldali sávból.</p>
         }
     </div>

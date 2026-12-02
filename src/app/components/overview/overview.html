@@ -1,0 +1,100 @@
+<div class="container">
+    <h1>Áttekintés</h1>
+
+    <select class="form-select mb-3" [(ngModel)]="selectedProperty" (ngModelChange)="onPropertyChange($event)">
+        <option [ngValue]="null">Válassz egy szállást</option>
+        @for (prop of properties; track prop.id) {
+        <option [ngValue]="prop">{{ prop.name }}</option>
+        }
+    </select>
+
+    @if(selectedProperty) {
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th class="text-center bg-light">Mai foglalás</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-center">{{ overview?.today?.booked ?? 0 }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th class="text-center bg-light">Mai érkezések</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-center">{{ overview?.today?.checkIns ?? 0 }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th class="text-center bg-light">Mai távozások</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-center">{{ overview?.today?.checkOuts ?? 0 }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div>
+        <table class="table">
+            <thead>
+                <tr class="table-light">
+                    <th>Foglalási azonosító</th>
+                    <th>Vendég</th>
+                    <th>Szálláshely</th>
+                    <th>Érkezés</th>
+                    <th>Távozás</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (booking of overview?.recentBookings ?? []; track booking.id) {
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.guestName }}</td>
+                    <td>{{ booking.propertyName || selectedProperty.name }}</td>
+                    <td>{{ booking.start | date:'MM.dd.' }}</td>
+                    <td>{{ booking.end | date:'MM.dd.' }}</td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="5">Nincs megjeleníthető foglalás.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        <div class="card">
+            <div class="card-header fw-bold">Közelgő érkezések</div>
+            <ul class="list-group list-group-flush">
+                @for (item of overview?.upcomingCheckIns ?? []; track item.guestName + item.date) {
+                <li class="list-group-item d-flex align-items-center gap-3">
+                    <img [src]="item.imageUrl" [alt]="item.propertyName" class="border"
+                        style="width: 72px; height: 48px; object-fit: cover;" />
+                    <div>
+                        <div class="fw-bold">{{ item.guestName }}</div>
+                        <div class="text-muted small">{{ item.date | date:'MM.dd.' }} – {{ item.propertyName }}</div>
+                    </div>
+                </li>
+                } @empty {
+                <li class="list-group-item text-muted">Nincs közelgő érkezés.</li>
+                }
+            </ul>
+        </div>
+    </div>
+    }
+</div>
