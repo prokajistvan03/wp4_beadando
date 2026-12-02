@@ -18,12 +18,6 @@ export class DashboardPage {
 
   protected activeMenu: string | null = null;
 
-  public ngOnInit(): void {
-    if (localStorage.getItem('token') === null) {
-      this.router.navigateByUrl('/login');
-    }
-  }
-
   public handleMenuSelect(menu: string): void {
     this.activeMenu = menu;
   }
